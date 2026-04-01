@@ -1,0 +1,44 @@
+<div class="header">
+  <h2>Control de Gastos</h2>
+  <a routerLink="/usuarios/nuevo" class="btn btn-primary">+ Nueva Transacción</a>
+</div>
+
+<div class="table-wrapper">
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Descripción</th>
+        <th>Monto</th>
+        <th>Tipo</th>
+        <th>Categoría</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (t of transacciones; track t.id) {
+        <tr>
+          <td>{{ t.id }}</td>
+          <td>{{ t.descripcion }}</td>
+          <td>${{ t.monto.toFixed(2) }}</td>
+          <td>
+            <span class="badge" [class.badge-activo]="t.tipo === 'Ingreso'" [class.badge-inactivo]="t.tipo === 'Gasto'">
+              {{ t.tipo }}
+            </span>
+          </td>
+          <td><span class="badge badge-rol">{{ t.categoria }}</span></td>
+          <td>{{ t.fecha }}</td>
+          <td class="actions">
+            <a [routerLink]="['/usuarios/editar', t.id]" class="btn btn-edit">Editar</a>
+            <button (click)="deleteTransaccion(t.id)" class="btn btn-delete">Eliminar</button>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="empty">No hay transacciones registradas.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>
