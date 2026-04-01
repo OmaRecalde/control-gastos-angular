@@ -1,0 +1,70 @@
+<div class="form-card">
+  <h2>{{ isEditMode ? 'Editar Transacción' : 'Nueva Transacción' }}</h2>
+
+  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+    <div class="form-group">
+      <label for="descripcion">Descripción</label>
+      <input id="descripcion" type="text" formControlName="descripcion" placeholder="Ej: Almuerzo, Bus, Salario">
+      @if (form.get('descripcion')!.touched && form.get('descripcion')!.hasError('required')) {
+        <span class="error">La descripción es requerida.</span>
+      }
+      @if (form.get('descripcion')!.touched && form.get('descripcion')!.hasError('minlength')) {
+        <span class="error">Mínimo 3 caracteres.</span>
+      }
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="monto">Monto ($)</label>
+        <input id="monto" type="number" formControlName="monto" placeholder="0.00">
+        @if (form.get('monto')!.touched && form.get('monto')!.hasError('required')) {
+          <span class="error">El monto es requerido.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="fecha">Fecha</label>
+        <input id="fecha" type="date" formControlName="fecha">
+        @if (form.get('fecha')!.touched && form.get('fecha')!.hasError('required')) {
+          <span class="error">La fecha es requerida.</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="tipo">Tipo</label>
+        <select id="tipo" formControlName="tipo">
+          <option value="" disabled>Seleccionar tipo</option>
+          <option value="Ingreso">Ingreso</option>
+          <option value="Gasto">Gasto</option>
+        </select>
+        @if (form.get('tipo')!.touched && form.get('tipo')!.hasError('required')) {
+          <span class="error">El tipo es requerido.</span>
+        }
+      </div>
+
+      <div class="form-group">
+        <label for="categoria">Categoría</label>
+        <select id="categoria" formControlName="categoria">
+          <option value="" disabled>Seleccionar categoría</option>
+          <option value="Alimentación">Alimentación</option>
+          <option value="Transporte">Transporte</option>
+          <option value="Educación">Educación</option>
+          <option value="Salario">Salario</option>
+          <option value="Otro">Otro</option>
+        </select>
+        @if (form.get('categoria')!.touched && form.get('categoria')!.hasError('required')) {
+          <span class="error">La categoría es requerida.</span>
+        }
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" class="btn btn-save">{{ isEditMode ? 'Actualizar' : 'Guardar' }}</button>
+      <button type="button" class="btn btn-cancel" (click)="onCancel()">Cancelar</button>
+    </div>
+
+  </form>
+</div>
