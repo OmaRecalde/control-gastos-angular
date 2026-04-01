@@ -1,0 +1,18 @@
+# Archivos del proyecto que no se suben
+ignorar
+carpetaignorar/
+
+# Dependencias
+node_modules/
+
+# Angular build
+dist/
+.angular/
+
+# IDE
+.vscode/
+.idea/
+
+# Sistema
+.DS_Store
+*.swp
