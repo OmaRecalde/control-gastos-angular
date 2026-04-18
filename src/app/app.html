@@ -1,8 +1,41 @@
-<nav class="navbar">
-  <a routerLink="/usuarios" class="navbar-brand">Control de Gastos</a>
-  <a routerLink="/usuarios/nuevo" class="btn-nuevo-nav">+ Nueva Transacción</a>
-</nav>
+@if (isLoggedIn()) {
+  <nav class="navbar">
+    <a routerLink="/usuarios" class="brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 17l5-5 4 3 8-8"/>
+          <path d="M14 7h6v6"/>
+        </svg>
+      </span>
+      <span class="brand-text">
+        <span class="brand-name">Control de Gastos</span>
+        <span class="brand-sub">Finanzas personales</span>
+      </span>
+    </a>
 
-<main class="container">
-  <router-outlet />
-</main>
+    <div class="nav-links">
+      <a routerLink="/usuarios" routerLinkActive="is-active">Transacciones</a>
+    </div>
+
+    <div class="nav-meta">
+      <span class="meta-badge">
+        <span class="meta-dot" aria-hidden="true"></span>
+        <span class="meta-label">admin</span>
+      </span>
+      <button type="button" class="logout-btn" (click)="logout()" title="Cerrar sesión">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+          <path d="M16 17l5-5-5-5"/>
+          <path d="M21 12H9"/>
+        </svg>
+        <span>Cerrar sesión</span>
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <router-outlet></router-outlet>
+  </main>
+} @else {
+  <router-outlet></router-outlet>
+}

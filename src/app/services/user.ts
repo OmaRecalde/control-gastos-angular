@@ -1,41 +1,65 @@
 import { Injectable } from '@angular/core';
+import { HttpClient, HttpErrorResponse } from '@angular/common/http';
+import { Observable, throwError } from 'rxjs';
+import { catchError, tap } from 'rxjs/operators';
 import { Transaccion } from '../models/user.model';
+import { environment } from '../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class TransaccionService {
 
-  private transacciones: Transaccion[] = [
-    { id: 1, descripcion: 'Salario mensual', monto: 500, tipo: 'Ingreso', categoria: 'Salario', fecha: '2026-03-01' },
-    { id: 2, descripcion: 'Almuerzo', monto: 3.50, tipo: 'Gasto', categoria: 'Alimentación', fecha: '2026-03-15' },
-    { id: 3, descripcion: 'Bus universitario', monto: 0.30, tipo: 'Gasto', categoria: 'Transporte', fecha: '2026-03-20' },
-    { id: 4, descripcion: 'Libros', monto: 25, tipo: 'Gasto', categoria: 'Educación', fecha: '2026-03-22' },
-    { id: 5, descripcion: 'Freelance web', monto: 150, tipo: 'Ingreso', categoria: 'Otro', fecha: '2026-03-28' },
-  ];
+  private apiUrl = `${environment.apiUrl}/transacciones`;
 
-  private nextId = 6;
+  constructor(private http: HttpClient) {}
 
-  getAll(): Transaccion[] {
-    return [...this.transacciones];
+  getAll(): Observable<Transaccion[]> {
+    return this.http.get<Transaccion[]>(this.apiUrl).pipe(
+      catchError((err) => this.handleError(err))
+    );
   }
 
-  getById(id: number): Transaccion | undefined {
-    return this.transacciones.find(t => t.id === id);
+  getById(id: number): Observable<Transaccion> {
+    return this.http.get<Transaccion>(`${this.apiUrl}/${id}`).pipe(
+      catchError((err) => this.handleError(err))
+    );
   }
 
-  create(transaccion: Omit<Transaccion, 'id'>): void {
-    this.transacciones.push({ ...transaccion, id: this.nextId++ });
+  create(transaccion: Omit<Transaccion, 'id'>): Observable<Transaccion> {
+    return this.http.post<Transaccion>(this.apiUrl, transaccion).pipe(
+      catchError((err) => this.handleError(err))
+    );
   }
 
-  update(id: number, data: Omit<Transaccion, 'id'>): void {
-    const index = this.transacciones.findIndex(t => t.id === id);
-    if (index !== -1) {
-      this.transacciones[index] = { ...data, id };
+  update(id: number, data: Omit<Transaccion, 'id'>): Observable<Transaccion> {
+    return this.http.put<Transaccion>(`${this.apiUrl}/${id}`, data).pipe(
+      catchError((err) => this.handleError(err))
+    );
+  }
+
+  delete(id: number): Observable<unknown> {
+    return this.http.delete<unknown>(`${this.apiUrl}/${id}`).pipe(
+      tap(res => console.log('[DELETE] respuesta backend:', res)),
+      catchError((err) => this.handleError(err))
+    );
+  }
+
+  private handleError(error: HttpErrorResponse): Observable<never> {
+    let mensaje = 'Ocurrió un error inesperado.';
+
+    if (error.status === 0) {
+      // Error de red / backend caído
+      mensaje = 'No se puede conectar al servidor. Verificá que el backend esté activo.';
+    } else if (error.status === 404) {
+      mensaje = 'Transacción no encontrada.';
+    } else if (error.status === 400) {
+      mensaje = 'Datos inválidos. Revisá el formulario.';
+    } else if (error.status >= 500) {
+      mensaje = 'Error interno del servidor.';
     }
-  }
 
-  delete(id: number): void {
-    this.transacciones = this.transacciones.filter(t => t.id !== id);
+    console.error(`[TransaccionService] HTTP ${error.status}:`, error.message);
+    return throwError(() => new Error(mensaje));
   }
 }

@@ -1,70 +1,136 @@
-<div class="form-card">
-  <h2>{{ isEditMode ? 'Editar Transacción' : 'Nueva Transacción' }}</h2>
+<div class="form-shell">
+  <a routerLink="/usuarios" class="back-link">
+    <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M19 12H5M12 19l-7-7 7-7"/>
+    </svg>
+    Volver al panel
+  </a>
 
-  <form [formGroup]="form" (ngSubmit)="onSubmit()">
+  <header class="form-head">
+    <span class="eyebrow">{{ isEditMode ? 'Editando · #' + transaccionId : 'Registro' }}</span>
+    <h1 class="form-title">
+      {{ isEditMode ? 'Ajustá los' : 'Contá los' }}
+      <em>detalles</em>
+      {{ isEditMode ? 'de la transacción.' : 'del movimiento.' }}
+    </h1>
+    <p class="form-lede">Los campos marcados son obligatorios. Podés editar esto luego desde el panel.</p>
+  </header>
 
-    <div class="form-group">
+  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="form-card" novalidate>
+
+    <div class="field">
       <label for="descripcion">Descripción</label>
-      <input id="descripcion" type="text" formControlName="descripcion" placeholder="Ej: Almuerzo, Bus, Salario">
+      <input
+        id="descripcion"
+        type="text"
+        formControlName="descripcion"
+        placeholder="Ej: Almuerzo en el centro, bus al trabajo, sueldo marzo"
+        autocomplete="off"
+        [class.is-invalid]="form.get('descripcion')!.touched && form.get('descripcion')!.invalid">
       @if (form.get('descripcion')!.touched && form.get('descripcion')!.hasError('required')) {
-        <span class="error">La descripción es requerida.</span>
-      }
-      @if (form.get('descripcion')!.touched && form.get('descripcion')!.hasError('minlength')) {
-        <span class="error">Mínimo 3 caracteres.</span>
+        <span class="hint hint--error">La descripción es requerida.</span>
+      } @else if (form.get('descripcion')!.touched && form.get('descripcion')!.hasError('minlength')) {
+        <span class="hint hint--error">Mínimo 3 caracteres.</span>
+      } @else {
+        <span class="hint">Una línea breve para reconocerla después.</span>
       }
     </div>
 
-    <div class="form-row">
-      <div class="form-group">
-        <label for="monto">Monto ($)</label>
-        <input id="monto" type="number" formControlName="monto" placeholder="0.00">
+    <div class="field-row">
+      <div class="field">
+        <label for="monto">Monto</label>
+        <div class="input-prefix">
+          <span class="prefix">$</span>
+          <input
+            id="monto"
+            type="number"
+            step="0.01"
+            formControlName="monto"
+            placeholder="0.00"
+            [class.is-invalid]="form.get('monto')!.touched && form.get('monto')!.invalid">
+        </div>
         @if (form.get('monto')!.touched && form.get('monto')!.hasError('required')) {
-          <span class="error">El monto es requerido.</span>
+          <span class="hint hint--error">El monto es requerido.</span>
         }
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="fecha">Fecha</label>
-        <input id="fecha" type="date" formControlName="fecha">
+        <input
+          id="fecha"
+          type="date"
+          formControlName="fecha"
+          [class.is-invalid]="form.get('fecha')!.touched && form.get('fecha')!.invalid">
         @if (form.get('fecha')!.touched && form.get('fecha')!.hasError('required')) {
-          <span class="error">La fecha es requerida.</span>
+          <span class="hint hint--error">La fecha es requerida.</span>
         }
       </div>
     </div>
 
-    <div class="form-row">
-      <div class="form-group">
+    <div class="field-row">
+      <div class="field">
         <label for="tipo">Tipo</label>
-        <select id="tipo" formControlName="tipo">
-          <option value="" disabled>Seleccionar tipo</option>
-          <option value="Ingreso">Ingreso</option>
-          <option value="Gasto">Gasto</option>
-        </select>
+        <div class="select-wrap">
+          <select
+            id="tipo"
+            formControlName="tipo"
+            [class.is-invalid]="form.get('tipo')!.touched && form.get('tipo')!.invalid">
+            <option value="" disabled>Seleccionar tipo</option>
+            <option value="Ingreso">Ingreso</option>
+            <option value="Gasto">Gasto</option>
+          </select>
+          <svg class="select-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
         @if (form.get('tipo')!.touched && form.get('tipo')!.hasError('required')) {
-          <span class="error">El tipo es requerido.</span>
+          <span class="hint hint--error">Elegí un tipo.</span>
         }
       </div>
 
-      <div class="form-group">
+      <div class="field">
         <label for="categoria">Categoría</label>
-        <select id="categoria" formControlName="categoria">
-          <option value="" disabled>Seleccionar categoría</option>
-          <option value="Alimentación">Alimentación</option>
-          <option value="Transporte">Transporte</option>
-          <option value="Educación">Educación</option>
-          <option value="Salario">Salario</option>
-          <option value="Otro">Otro</option>
-        </select>
+        <div class="select-wrap">
+          <select
+            id="categoria"
+            formControlName="categoria"
+            [class.is-invalid]="form.get('categoria')!.touched && form.get('categoria')!.invalid">
+            <option value="" disabled>Seleccionar categoría</option>
+            <option value="Alimentación">Alimentación</option>
+            <option value="Transporte">Transporte</option>
+            <option value="Educación">Educación</option>
+            <option value="Salario">Salario</option>
+            <option value="Otro">Otro</option>
+          </select>
+          <svg class="select-caret" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6"/>
+          </svg>
+        </div>
         @if (form.get('categoria')!.touched && form.get('categoria')!.hasError('required')) {
-          <span class="error">La categoría es requerida.</span>
+          <span class="hint hint--error">Elegí una categoría.</span>
         }
       </div>
     </div>
+
+    @if (error()) {
+      <div class="banner banner--error" role="alert">
+        <span class="banner__icon" aria-hidden="true">!</span>
+        <span class="banner__msg">{{ error() }}</span>
+      </div>
+    }
 
     <div class="form-actions">
-      <button type="submit" class="btn btn-save">{{ isEditMode ? 'Actualizar' : 'Guardar' }}</button>
-      <button type="button" class="btn btn-cancel" (click)="onCancel()">Cancelar</button>
+      <button type="button" class="btn btn-ghost" (click)="onCancel()" [disabled]="guardando()">
+        Cancelar
+      </button>
+      <button type="submit" class="btn btn-primary" [disabled]="guardando()">
+        @if (guardando()) {
+          <span class="spinner-sm" aria-hidden="true"></span>
+          Guardando…
+        } @else {
+          {{ isEditMode ? 'Guardar cambios' : 'Registrar transacción' }}
+        }
+      </button>
     </div>
-
   </form>
 </div>

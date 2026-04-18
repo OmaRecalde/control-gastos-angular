@@ -1,0 +1,113 @@
+<div class="login-page">
+
+  <aside class="login-hero" aria-hidden="true">
+    <div class="hero-mark">
+      <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 17l5-5 4 3 8-8"/>
+        <path d="M14 7h6v6"/>
+      </svg>
+      <span>Control de Gastos</span>
+    </div>
+
+    <div class="hero-copy">
+      <span class="eyebrow">Panel privado · v2.0</span>
+      <h1 class="hero-title">
+        Tomá el <em>control</em> de tu dinero, sin ruido.
+      </h1>
+      <p class="hero-lede">
+        Registrá movimientos, observá tu balance y entendé a dónde se va
+        cada peso. Una herramienta minimalista pensada para finanzas personales.
+      </p>
+    </div>
+
+    <footer class="hero-foot">
+      <div class="ticker">
+        <span class="ticker__label">Balance demo</span>
+        <span class="ticker__value">$<em>1.284,50</em></span>
+      </div>
+    </footer>
+  </aside>
+
+  <section class="login-panel">
+    <div class="login-card">
+      <header class="login-head">
+        <span class="eyebrow">Ingresar</span>
+        <h2 class="login-title">Bienvenida/o <em>de vuelta</em>.</h2>
+        <p class="login-sub">Accedé con tus credenciales para continuar.</p>
+      </header>
+
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="login-form" novalidate>
+        <div class="field">
+          <label for="usuario">Usuario</label>
+          <input
+            id="usuario"
+            type="text"
+            formControlName="usuario"
+            placeholder="admin"
+            autocomplete="username"
+            [class.is-invalid]="form.get('usuario')!.touched && form.get('usuario')!.invalid">
+          @if (form.get('usuario')!.touched && form.get('usuario')!.hasError('required')) {
+            <span class="hint hint--error">Ingresá tu usuario.</span>
+          }
+        </div>
+
+        <div class="field">
+          <label for="password">Contraseña</label>
+          <div class="password-wrap">
+            <input
+              id="password"
+              [type]="mostrarPassword() ? 'text' : 'password'"
+              formControlName="password"
+              placeholder="••••"
+              autocomplete="current-password"
+              [class.is-invalid]="form.get('password')!.touched && form.get('password')!.invalid">
+            <button
+              type="button"
+              class="password-toggle"
+              (click)="togglePassword()"
+              [attr.aria-label]="mostrarPassword() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+              [attr.title]="mostrarPassword() ? 'Ocultar' : 'Mostrar'">
+              @if (mostrarPassword()) {
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M17.94 17.94A10.94 10.94 0 0 1 12 20C5 20 1 12 1 12a19.8 19.8 0 0 1 4.22-5.94"/>
+                  <path d="M9.9 4.24A10.94 10.94 0 0 1 12 4c7 0 11 8 11 8a19.4 19.4 0 0 1-2.54 3.81"/>
+                  <path d="M9.88 9.88a3 3 0 0 0 4.24 4.24M1 1l22 22"/>
+                </svg>
+              } @else {
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z"/>
+                  <circle cx="12" cy="12" r="3"/>
+                </svg>
+              }
+            </button>
+          </div>
+          @if (form.get('password')!.touched && form.get('password')!.hasError('required')) {
+            <span class="hint hint--error">Ingresá tu contraseña.</span>
+          }
+        </div>
+
+        @if (error()) {
+          <div class="banner banner--error" role="alert">
+            <span class="banner__icon" aria-hidden="true">!</span>
+            <span class="banner__msg">{{ error() }}</span>
+          </div>
+        }
+
+        <button type="submit" class="btn btn-primary btn-block" [disabled]="enviando()">
+          @if (enviando()) {
+            <span class="spinner-sm" aria-hidden="true"></span>
+            Ingresando…
+          } @else {
+            Iniciar sesión
+          }
+        </button>
+      </form>
+
+      <div class="demo-hint">
+        <span class="demo-hint__label">Demo</span>
+        <span class="demo-hint__text">usuario <code>admin</code> · contraseña <code>1234</code></span>
+      </div>
+    </div>
+  </section>
+
+</div>
